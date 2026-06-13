@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -17,133 +17,126 @@
   --gold: #ffd700;
   --silver: #c0c0c0;
   --bronze: #cd7f32;
+  --blue: #4a9eff;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Hiragino Sans', sans-serif; min-height: 100vh; }
 
-/* ヘッダー */
 .header { background: var(--card); border-bottom: 2px solid var(--primary); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
 .header-logo { font-size: 22px; font-weight: 900; color: var(--primary); letter-spacing: 1px; }
 .header-logo span { color: var(--text); }
 .header-user { font-size: 13px; color: var(--text2); }
 
-/* ナビ */
 .nav { display: flex; background: var(--card); border-top: 1px solid var(--border); position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; }
-.nav-btn { flex: 1; padding: 10px 4px 8px; text-align: center; border: none; background: none; color: var(--text2); font-size: 11px; cursor: pointer; transition: color .2s; }
+.nav-btn { flex: 1; padding: 10px 4px 8px; text-align: center; border: none; background: none; color: var(--text2); font-size: 11px; cursor: pointer; }
 .nav-btn .nav-icon { font-size: 22px; display: block; margin-bottom: 2px; }
 .nav-btn.active { color: var(--primary); }
 
-/* メインコンテンツ */
 .main { padding: 16px 16px 80px; max-width: 480px; margin: 0 auto; }
 .page { display: none; }
 .page.active { display: block; }
 
-/* カード */
-.card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
-.card-title { font-size: 12px; color: var(--text2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-
 /* 登録画面 */
-.register-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: var(--bg); }
+.register-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
 .register-logo { font-size: 36px; font-weight: 900; color: var(--primary); margin-bottom: 4px; letter-spacing: 2px; }
 .register-sub { font-size: 13px; color: var(--text2); margin-bottom: 32px; }
 .register-form { width: 100%; max-width: 360px; }
 .form-group { margin-bottom: 16px; }
 .form-label { font-size: 13px; color: var(--text2); margin-bottom: 6px; display: block; }
-.form-input { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--text); font-size: 16px; outline: none; transition: border-color .2s; }
+.form-input { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--text); font-size: 16px; outline: none; }
 .form-input:focus { border-color: var(--primary); }
 .form-select { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--text); font-size: 16px; outline: none; appearance: none; }
-.btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 8px; transition: background .2s; }
+.btn-primary { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 8px; }
 .btn-primary:active { background: var(--primary-dark); }
 
-/* ホーム画面 */
-.rank-hero { background: linear-gradient(135deg, #1a0000, #2a0a0a); border: 1px solid var(--primary); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 16px; }
-.rank-hero-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
-.rank-hero-main { font-size: 52px; font-weight: 900; color: var(--primary); line-height: 1; }
-.rank-hero-main span { font-size: 22px; }
-.rank-hero-sub { font-size: 14px; color: var(--text2); margin-top: 4px; }
-.rank-hero-pct { display: inline-block; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-top: 10px; }
+/* 入力フォーム */
+.input-form { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.input-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+.input-field { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 15px; outline: none; width: 100%; }
+.input-field:focus { border-color: var(--primary); }
+.input-select { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 15px; outline: none; width: 100%; appearance: none; }
+.btn-add { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 4px; }
 
-.wage-input-card { background: var(--card2); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-.wage-input-row { display: flex; align-items: center; gap: 10px; }
-.wage-input-field { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--text); font-size: 24px; font-weight: 700; text-align: right; outline: none; width: 100%; }
-.wage-input-unit { font-size: 16px; color: var(--text2); white-space: nowrap; }
-.btn-update { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+/* 月ナビ */
+.month-nav-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+.month-nav-btn { background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 14px; color: var(--text); cursor: pointer; font-size: 16px; }
+.month-label { font-size: 16px; font-weight: 700; min-width: 110px; text-align: center; }
 
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.stat-card { background: var(--card); border-radius: 10px; padding: 14px; text-align: center; border: 1px solid var(--border); }
-.stat-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
-.stat-value { font-size: 22px; font-weight: 800; color: var(--text); }
-.stat-value.highlight { color: var(--primary); }
+/* 月次サマリ */
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.summary-card { background: var(--card); border-radius: 10px; padding: 14px; text-align: center; border: 1px solid var(--border); }
+.summary-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+.summary-value { font-size: 26px; font-weight: 900; color: var(--primary); }
+.summary-unit { font-size: 13px; color: var(--text2); }
 
-/* ランキング画面 */
-.rank-tabs { display: flex; background: var(--card2); border-radius: 10px; padding: 4px; margin-bottom: 16px; gap: 4px; }
-.rank-tab { flex: 1; text-align: center; padding: 8px 4px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text2); border: none; background: none; transition: all .2s; }
+/* 履歴 */
+.history-item { background: var(--card); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.history-date { font-size: 12px; color: var(--text2); width: 40px; text-align: center; flex-shrink: 0; }
+.history-info { flex: 1; min-width: 0; }
+.history-cartype { font-size: 14px; font-weight: 600; }
+.history-cat { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.history-amount { font-size: 18px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
+.history-amount span { font-size: 12px; color: var(--text2); }
+.history-del { background: none; border: none; color: var(--text2); font-size: 18px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+
+/* ランキング */
+.rank-tabs { display: flex; background: var(--card2); border-radius: 10px; padding: 4px; margin-bottom: 12px; gap: 4px; }
+.rank-tab { flex: 1; text-align: center; padding: 8px 4px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text2); border: none; background: none; }
 .rank-tab.active { background: var(--primary); color: #fff; }
 
-.rank-list { }
-.rank-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); transition: border-color .2s; }
+.rank-sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.rank-sub-tab { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text2); border: 1px solid var(--border); background: var(--card); }
+.rank-sub-tab.active { border-color: var(--primary); color: var(--primary); background: #1a0505; }
+
+.rank-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); }
 .rank-item.me { border-color: var(--primary); background: #1a0505; }
 .rank-num { font-size: 18px; font-weight: 900; width: 36px; text-align: center; flex-shrink: 0; }
-.rank-num.gold { color: var(--gold); }
-.rank-num.silver { color: var(--silver); }
-.rank-num.bronze { color: var(--bronze); }
-.rank-num.normal { color: var(--text2); }
 .rank-info { flex: 1; min-width: 0; }
-.rank-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rank-store { font-size: 12px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rank-wage { font-size: 18px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
-.rank-wage span { font-size: 12px; color: var(--text2); }
+.rank-name { font-size: 15px; font-weight: 700; }
+.rank-store { font-size: 12px; color: var(--text2); }
+.rank-right { text-align: right; flex-shrink: 0; }
+.rank-wage { font-size: 17px; font-weight: 800; color: var(--primary); }
+.rank-count { font-size: 12px; color: var(--text2); margin-top: 2px; }
 .me-badge { font-size: 10px; background: var(--primary); color: #fff; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
 
-.rank-filter { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
-.filter-btn { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text2); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-.filter-btn.active { border-color: var(--primary); color: var(--primary); background: #1a0505; }
-
 /* マイページ */
-.my-header { text-align: center; padding: 20px 0 16px; }
+.my-header { text-align: center; padding: 16px 0; }
 .my-nick { font-size: 24px; font-weight: 800; }
-.my-store { font-size: 14px; color: var(--text2); margin-top: 4px; }
-.my-badge { display: inline-block; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 8px; }
+.my-store-lbl { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.my-title { display: inline-block; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 8px; }
 
-.trend-bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding: 0 4px; }
-.trend-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
-.trend-bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; transition: height .3s; }
+.card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+.card-title { font-size: 12px; color: var(--text2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+.trend-wrap { display: flex; align-items: flex-end; gap: 3px; height: 100px; }
+.trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.trend-bar { width: 100%; border-radius: 3px 3px 0 0; min-height: 3px; }
 .trend-bar.bankin { background: var(--primary); }
-.trend-bar.seibi { background: #4a9eff; }
-.trend-month { font-size: 10px; color: var(--text2); }
-.trend-val { font-size: 9px; color: var(--text2); }
+.trend-bar.seibi { background: var(--blue); }
+.trend-bar.both { background: linear-gradient(var(--primary) 50%, var(--blue) 50%); }
+.trend-lbl { font-size: 9px; color: var(--text2); }
 
-.legend { display: flex; gap: 16px; justify-content: center; margin-top: 8px; }
-.legend-item { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text2); }
-.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+.prof-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.prof-row:last-child { border-bottom: none; }
+.prof-key { color: var(--text2); }
 
-/* ローディング */
-.loading { text-align: center; padding: 40px; color: var(--text2); font-size: 14px; }
+.empty { text-align: center; padding: 32px; color: var(--text2); font-size: 14px; }
+.loading { text-align: center; padding: 32px; color: var(--text2); font-size: 14px; }
 
 /* モーダル */
-.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
 .modal-overlay.open { display: flex; }
 .modal { background: var(--card); border-radius: 16px; padding: 24px; width: 100%; max-width: 360px; border: 1px solid var(--border); }
 .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
-.btn-secondary { flex: 1; background: var(--card2); color: var(--text2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 15px; cursor: pointer; }
-
-/* ランク称号 */
-.title-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: linear-gradient(135deg, #1a1000, #2a1a00); border: 1px solid #444; border-radius: 10px; margin-bottom: 12px; }
-.title-label { font-size: 14px; color: var(--gold); font-weight: 700; }
-
-.empty { text-align: center; padding: 40px 20px; color: var(--text2); font-size: 14px; }
-
-/* 月選択 */
-.month-select-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
-.month-nav { background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; color: var(--text); cursor: pointer; font-size: 16px; }
-.month-label { font-size: 16px; font-weight: 700; min-width: 100px; text-align: center; }
+.btn-cancel { flex: 1; background: var(--card2); color: var(--text2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 15px; cursor: pointer; }
 </style>
 </head>
 <body>
 
 <!-- 登録画面 -->
-<div id="register-screen" class="register-wrap">
+<div id="register-screen" class="register-wrap" style="display:none">
   <div class="register-logo">PitRank</div>
   <div class="register-sub">全国メカニック工賃ランキング</div>
   <div class="register-form">
@@ -156,7 +149,7 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system, 'H
       <input class="form-input" id="reg-store" type="text" placeholder="例：カーコン○○店" maxlength="30">
     </div>
     <div class="form-group">
-      <label class="form-label">会社コード <span style="color:var(--text2);font-size:11px">（任意・社内で共通のコード）</span></label>
+      <label class="form-label">会社コード <span style="color:var(--text2);font-size:11px">（任意・社内で共通）</span></label>
       <input class="form-input" id="reg-group" type="text" placeholder="例：CARCON001" maxlength="20" style="text-transform:uppercase">
     </div>
     <div class="form-group">
@@ -202,134 +195,132 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system, 'H
   </div>
 
   <div class="main">
-    <!-- ホーム -->
-    <div class="page active" id="page-home">
-      <div class="month-select-row">
-        <button class="month-nav" onclick="changeMonth(-1)">◀</button>
-        <div class="month-label" id="home-month-label"></div>
-        <button class="month-nav" onclick="changeMonth(1)">▶</button>
+
+    <!-- 入力ページ -->
+    <div class="page active" id="page-input">
+      <div class="month-nav-row">
+        <button class="month-nav-btn" onclick="changeMonth(-1)">◀</button>
+        <div class="month-label" id="input-month-label"></div>
+        <button class="month-nav-btn" onclick="changeMonth(1)">▶</button>
       </div>
 
-      <div class="rank-hero" id="rank-hero">
-        <div class="rank-hero-label">全国順位</div>
-        <div class="rank-hero-main" id="hero-rank">—<span>位</span></div>
-        <div class="rank-hero-sub" id="hero-total">データ取得中...</div>
-        <div class="rank-hero-pct" id="hero-pct">入力してランキングを見る</div>
-      </div>
-
-      <div class="wage-input-card">
-        <div class="card-title">今月の工賃を入力</div>
-        <div class="wage-input-row">
-          <input class="wage-input-field" id="wage-input" type="number" placeholder="0" min="0" max="9999">
-          <div class="wage-input-unit">万円</div>
-          <button class="btn-update" onclick="submitWage()">更新</button>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">工賃合計</div>
+          <div class="summary-value" id="sum-wage">0</div>
+          <div class="summary-unit">万円</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">修理台数</div>
+          <div class="summary-value" id="sum-count">0</div>
+          <div class="summary-unit">台</div>
         </div>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">都道府県内順位</div>
-          <div class="stat-value highlight" id="pref-rank">—</div>
+      <div class="input-form">
+        <div class="input-row">
+          <div>
+            <div class="input-label">日付</div>
+            <input class="input-field" id="inp-date" type="date">
+          </div>
+          <div>
+            <div class="input-label">職種</div>
+            <select class="input-select" id="inp-job">
+              <option value="鈑金塗装">🔨 鈑金塗装</option>
+              <option value="整備">🔧 整備</option>
+            </select>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">職種内順位</div>
-          <div class="stat-value highlight" id="job-rank">—</div>
+        <div class="input-row">
+          <div>
+            <div class="input-label">車種</div>
+            <input class="input-field" id="inp-cartype" type="text" placeholder="例：プリウス" maxlength="20">
+          </div>
+          <div>
+            <div class="input-label">工賃（万円）</div>
+            <input class="input-field" id="inp-wage" type="number" placeholder="例：8.5" min="0" max="999" step="0.1">
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">全国平均</div>
-          <div class="stat-value" id="national-avg">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">自分の工賃</div>
-          <div class="stat-value highlight" id="my-wage-display">—</div>
-        </div>
+        <button class="btn-add" onclick="addEntry()">＋ 追加</button>
       </div>
 
-      <div class="title-bar" id="title-bar" style="display:none">
-        <span id="title-badge"></span>
-        <span class="title-label" id="title-text"></span>
-      </div>
+      <div id="history-list"></div>
     </div>
 
-    <!-- ランキング -->
+    <!-- ランキングページ -->
     <div class="page" id="page-rank">
-      <div class="rank-tabs" style="flex-wrap:wrap">
+      <div class="month-nav-row">
+        <button class="month-nav-btn" onclick="changeRankMonth(-1)">◀</button>
+        <div class="month-label" id="rank-month-label"></div>
+        <button class="month-nav-btn" onclick="changeRankMonth(1)">▶</button>
+      </div>
+
+      <div class="rank-tabs">
         <button class="rank-tab active" onclick="setRankTab('company',this)">🏢 社内</button>
         <button class="rank-tab" onclick="setRankTab('national',this)">🌏 全国</button>
         <button class="rank-tab" onclick="setRankTab('pref',this)">📍 都道府県</button>
-        <button class="rank-tab" onclick="setRankTab('job',this)">🔨 職種別</button>
       </div>
 
-      <div class="rank-filter" id="job-filter" style="display:none">
-        <button class="filter-btn active" onclick="setJobFilter('all',this)">すべて</button>
-        <button class="filter-btn" onclick="setJobFilter('鈑金塗装',this)">🔨 鈑金塗装</button>
-        <button class="filter-btn" onclick="setJobFilter('整備',this)">🔧 整備</button>
-        <button class="filter-btn" onclick="setJobFilter('両方',this)">🏆 両方</button>
+      <div class="rank-sub-tabs">
+        <button class="rank-sub-tab active" onclick="setRankMetric('wage',this)">工賃</button>
+        <button class="rank-sub-tab" onclick="setRankMetric('count',this)">台数</button>
       </div>
 
-      <div id="rank-list-wrap">
-        <div class="loading">読み込み中...</div>
-      </div>
+      <div id="rank-list-wrap"><div class="loading">読み込み中...</div></div>
     </div>
 
     <!-- マイページ -->
     <div class="page" id="page-my">
       <div class="my-header">
         <div class="my-nick" id="my-nick"></div>
-        <div class="my-store" id="my-store"></div>
-        <div class="my-badge" id="my-badge"></div>
+        <div class="my-store-lbl" id="my-store-label"></div>
+        <div class="my-title" id="my-title"></div>
       </div>
 
       <div class="card">
         <div class="card-title">月別工賃推移（直近12ヶ月）</div>
-        <div class="trend-bars" id="trend-bars"></div>
-        <div class="legend">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>鈑金塗装</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#4a9eff"></div>整備</div>
-        </div>
+        <div class="trend-wrap" id="trend-bars"></div>
       </div>
 
-      <div class="card">
-        <div class="card-title">累計成績</div>
-        <div class="stats-grid" style="margin-bottom:0">
-          <div class="stat-card">
-            <div class="stat-label">今月工賃</div>
-            <div class="stat-value highlight" id="my-this-month">—</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">年間合計</div>
-            <div class="stat-value" id="my-year-total">—</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">月平均</div>
-            <div class="stat-value" id="my-avg">—</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">最高月</div>
-            <div class="stat-value highlight" id="my-best">—</div>
-          </div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">年間工賃</div>
+          <div class="summary-value" id="year-wage">0</div>
+          <div class="summary-unit">万円</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">年間台数</div>
+          <div class="summary-value" id="year-count">0</div>
+          <div class="summary-unit">台</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">月平均工賃</div>
+          <div class="summary-value" id="avg-wage">0</div>
+          <div class="summary-unit">万円</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">月平均台数</div>
+          <div class="summary-value" id="avg-count">0</div>
+          <div class="summary-unit">台</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">プロフィール</div>
-        <div style="font-size:14px;color:var(--text2);line-height:2">
-          <div>ニックネーム：<span id="prof-nick" style="color:var(--text)"></span></div>
-          <div>店舗：<span id="prof-store" style="color:var(--text)"></span></div>
-          <div>都道府県：<span id="prof-pref" style="color:var(--text)"></span></div>
-          <div>職種：<span id="prof-job" style="color:var(--text)"></span></div>
-          <div>経験年数：<span id="prof-exp" style="color:var(--text)"></span></div>
-          <div>会社コード：<span id="prof-group" style="color:var(--text)"></span></div>
-        </div>
-        <button class="btn-secondary" style="margin-top:12px;width:100%" onclick="showEditProfile()">編集</button>
+        <div class="prof-row"><span class="prof-key">ニックネーム</span><span id="prof-nick"></span></div>
+        <div class="prof-row"><span class="prof-key">店舗</span><span id="prof-store"></span></div>
+        <div class="prof-row"><span class="prof-key">都道府県</span><span id="prof-pref"></span></div>
+        <div class="prof-row"><span class="prof-key">職種</span><span id="prof-job"></span></div>
+        <div class="prof-row"><span class="prof-key">経験年数</span><span id="prof-exp"></span></div>
+        <div class="prof-row"><span class="prof-key">会社コード</span><span id="prof-group"></span></div>
+        <button class="btn-cancel" style="width:100%;margin-top:12px" onclick="openEditModal()">編集</button>
       </div>
     </div>
   </div>
 
-  <!-- ナビ -->
   <nav class="nav">
-    <button class="nav-btn active" onclick="switchPage('home',this)">
-      <span class="nav-icon">🏠</span>ホーム
+    <button class="nav-btn active" onclick="switchPage('input',this)">
+      <span class="nav-icon">✏️</span>入力
     </button>
     <button class="nav-btn" onclick="switchPage('rank',this)">
       <span class="nav-icon">🏆</span>ランキング
@@ -344,16 +335,9 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system, 'H
 <div class="modal-overlay" id="edit-modal">
   <div class="modal">
     <div class="modal-title">プロフィール編集</div>
-    <div class="form-group">
-      <label class="form-label">ニックネーム</label>
-      <input class="form-input" id="edit-nick" type="text" maxlength="20">
-    </div>
-    <div class="form-group">
-      <label class="form-label">店舗名</label>
-      <input class="form-input" id="edit-store" type="text" maxlength="30">
-    </div>
-    <div class="form-group">
-      <label class="form-label">都道府県</label>
+    <div class="form-group"><label class="form-label">ニックネーム</label><input class="form-input" id="edit-nick" type="text" maxlength="20"></div>
+    <div class="form-group"><label class="form-label">店舗名</label><input class="form-input" id="edit-store" type="text" maxlength="30"></div>
+    <div class="form-group"><label class="form-label">都道府県</label>
       <select class="form-select" id="edit-pref">
         <option value="">選択してください</option>
         <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option>
@@ -361,49 +345,51 @@ body { background: var(--bg); color: var(--text); font-family: -apple-system, 'H
         <option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option>
         <option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
         <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option>
-        <option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option>
+        <option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option>
         <option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
       </select>
     </div>
-    <div class="form-group">
-      <label class="form-label">会社コード</label>
-      <input class="form-input" id="edit-group" type="text" maxlength="20" style="text-transform:uppercase">
-    </div>
+    <div class="form-group"><label class="form-label">会社コード</label><input class="form-input" id="edit-group" type="text" maxlength="20" style="text-transform:uppercase"></div>
     <div class="modal-btns">
-      <button class="btn-secondary" onclick="closeEditModal()">キャンセル</button>
+      <button class="btn-cancel" onclick="closeEditModal()">キャンセル</button>
       <button class="btn-primary" style="flex:1;margin-top:0" onclick="saveProfile()">保存</button>
     </div>
   </div>
 </div>
 
 <script>
-const APP_VERSION = '20260613a';
+const APP_VERSION = '20260613b';
 const GAS_URL = 'YOUR_GAS_URL_HERE';
 
 let userData = null;
-let wageHistory = []; // [{month:'2026-06', amount:30, job:'鈑金塗装'}]
+let entries = [];
 let currentMonth = '';
+let rankMonth = '';
 let rankTab = 'company';
-let jobFilter = 'all';
+let rankMetric = 'wage';
+let monthOffset = 0;
+let rankMonthOffset = 0;
 
-// 称号定義
 const TITLES = [
-  { min: 0,   max: 9,   label: '見習い',     icon: '🔰' },
-  { min: 10,  max: 19,  label: 'ルーキー',   icon: '⚡' },
-  { min: 20,  max: 29,  label: 'メカニック', icon: '🔧' },
-  { min: 30,  max: 44,  label: 'エキスパート',icon: '🔨' },
-  { min: 45,  max: 59,  label: 'マスター',   icon: '⭐' },
-  { min: 60,  max: 9999,label: 'レジェンド', icon: '👑' },
+  { min: 0,   label: '見習い',       icon: '🔰' },
+  { min: 10,  label: 'ルーキー',     icon: '⚡' },
+  { min: 20,  label: 'メカニック',   icon: '🔧' },
+  { min: 30,  label: 'エキスパート', icon: '🔨' },
+  { min: 45,  label: 'マスター',     icon: '⭐' },
+  { min: 60,  label: 'レジェンド',   icon: '👑' },
 ];
 
-function getTitle(amount) {
-  return TITLES.find(t => amount >= t.min && amount <= t.max) || TITLES[0];
+function getTitle(wage) {
+  let t = TITLES[0];
+  for (const tt of TITLES) { if (wage >= tt.min) t = tt; }
+  return t;
 }
 
 function getMonthStr(offset = 0) {
   const d = new Date();
+  d.setDate(1);
   d.setMonth(d.getMonth() + offset);
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0');
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 }
 
 function formatMonth(str) {
@@ -411,13 +397,20 @@ function formatMonth(str) {
   return y + '年' + parseInt(m) + '月';
 }
 
-// 初期化
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+}
+
 window.onload = function() {
   const saved = localStorage.getItem('pitrank_user');
-  const hist = localStorage.getItem('pitrank_wages');
   if (saved) {
     userData = JSON.parse(saved);
-    wageHistory = hist ? JSON.parse(hist) : [];
+    entries = JSON.parse(localStorage.getItem('pitrank_entries') || '[]');
     showApp();
   } else {
     document.getElementById('register-screen').style.display = 'flex';
@@ -427,92 +420,239 @@ window.onload = function() {
 function register() {
   const nick = document.getElementById('reg-nick').value.trim();
   const store = document.getElementById('reg-store').value.trim();
+  const group = document.getElementById('reg-group').value.trim().toUpperCase();
   const pref = document.getElementById('reg-pref').value;
   const job = document.getElementById('reg-job').value;
   const exp = document.getElementById('reg-exp').value;
-  const group = document.getElementById('reg-group').value.trim().toUpperCase();
-
-  if (!nick || !store || !pref) {
-    alert('ニックネーム・店舗名・都道府県を入力してください');
-    return;
-  }
-
-  userData = { nick, store, pref, job, exp, group, uuid: genUUID(), registeredAt: new Date().toISOString() };
+  if (!nick || !store || !pref) { alert('ニックネーム・店舗名・都道府県を入力してください'); return; }
+  userData = { nick, store, group, pref, job, exp, uuid: genId(), registeredAt: new Date().toISOString() };
   saveLocal();
   showApp();
+}
+
+function saveLocal() {
+  localStorage.setItem('pitrank_user', JSON.stringify(userData));
+  localStorage.setItem('pitrank_entries', JSON.stringify(entries));
 }
 
 function showApp() {
   document.getElementById('register-screen').style.display = 'none';
   document.getElementById('app-screen').style.display = 'block';
-  document.getElementById('header-user').textContent = userData.nick + ' さん';
+  document.getElementById('header-user').textContent = userData.nick;
   currentMonth = getMonthStr(0);
-  updateHomeMonth();
+  rankMonth = getMonthStr(0);
+  document.getElementById('inp-date').value = todayStr();
+  document.getElementById('inp-job').value = userData.job === '整備' ? '整備' : '鈑金塗装';
+  renderInputPage();
   renderMyPage();
-  loadRanking();
 }
 
-function saveLocal() {
-  localStorage.setItem('pitrank_user', JSON.stringify(userData));
-  localStorage.setItem('pitrank_wages', JSON.stringify(wageHistory));
-}
-
-function genUUID() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-    const r = Math.random() * 16 | 0;
-    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-  });
-}
-
-// 月ナビ
-let monthOffset = 0;
 function changeMonth(d) {
   monthOffset += d;
   if (monthOffset > 0) monthOffset = 0;
   currentMonth = getMonthStr(monthOffset);
-  updateHomeMonth();
-  loadHomeStats();
+  renderInputPage();
 }
 
-function updateHomeMonth() {
-  document.getElementById('home-month-label').textContent = formatMonth(currentMonth);
-  const entry = wageHistory.find(w => w.month === currentMonth);
-  document.getElementById('wage-input').value = entry ? entry.amount : '';
-  loadHomeStats();
+function renderInputPage() {
+  document.getElementById('input-month-label').textContent = formatMonth(currentMonth);
+  const monthEntries = entries.filter(e => e.date.startsWith(currentMonth));
+  const totalWage = Math.round(monthEntries.reduce((s, e) => s + e.wage, 0) * 10) / 10;
+  document.getElementById('sum-wage').textContent = totalWage;
+  document.getElementById('sum-count').textContent = monthEntries.length;
+  renderHistory(monthEntries);
 }
 
-// 工賃送信
-async function submitWage() {
-  const val = parseFloat(document.getElementById('wage-input').value);
-  if (isNaN(val) || val < 0) { alert('工賃を入力してください'); return; }
+function renderHistory(list) {
+  const el = document.getElementById('history-list');
+  if (!list.length) { el.innerHTML = '<div class="empty">まだ入力がありません</div>'; return; }
+  const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
+  el.innerHTML = sorted.map(e => {
+    const d = e.date.slice(5).replace('-', '/');
+    const jobIcon = e.job === '整備' ? '🔧' : '🔨';
+    return `<div class="history-item">
+      <div class="history-date">${d}</div>
+      <div class="history-info">
+        <div class="history-cartype">${e.cartype}</div>
+        <div class="history-cat">${jobIcon} ${e.job}</div>
+      </div>
+      <div class="history-amount">${e.wage}<span>万円</span></div>
+      <button class="history-del" onclick="deleteEntry('${e.id}')">✕</button>
+    </div>`;
+  }).join('');
+}
 
-  const idx = wageHistory.findIndex(w => w.month === currentMonth);
-  if (idx >= 0) {
-    wageHistory[idx].amount = val;
-    wageHistory[idx].job = userData.job;
-  } else {
-    wageHistory.push({ month: currentMonth, amount: val, job: userData.job });
-  }
+function addEntry() {
+  const date = document.getElementById('inp-date').value;
+  const cartype = document.getElementById('inp-cartype').value.trim();
+  const job = document.getElementById('inp-job').value;
+  const wage = parseFloat(document.getElementById('inp-wage').value);
+  if (!date || !cartype || isNaN(wage) || wage <= 0) { alert('日付・車種・工賃をすべて入力してください'); return; }
+  const entry = { id: genId(), date, cartype, job, wage };
+  entries.push(entry);
   saveLocal();
-
-  // GAS送信
-  postToGAS({
-    action: 'submitWage',
-    uuid: userData.uuid,
-    nick: userData.nick,
-    store: userData.store,
-    pref: userData.pref,
-    job: userData.job,
-    exp: userData.exp,
-    month: currentMonth,
-    amount: val
-  });
-
-  renderMyPage();
-  loadHomeStats();
+  document.getElementById('inp-cartype').value = '';
+  document.getElementById('inp-wage').value = '';
+  renderInputPage();
+  postToGAS({ action: 'addEntry', uuid: userData.uuid, nick: userData.nick, store: userData.store, group: userData.group || '', pref: userData.pref, job: entry.job, date: entry.date, cartype: entry.cartype, wage: entry.wage });
 }
 
-// GAS通信
+function deleteEntry(id) {
+  if (!confirm('削除しますか？')) return;
+  entries = entries.filter(e => e.id !== id);
+  saveLocal();
+  renderInputPage();
+  postToGAS({ action: 'deleteEntry', uuid: userData.uuid, entryId: id });
+}
+
+function switchPage(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  btn.classList.add('active');
+  if (page === 'rank') renderRanking();
+  if (page === 'my') renderMyPage();
+}
+
+function changeRankMonth(d) {
+  rankMonthOffset += d;
+  if (rankMonthOffset > 0) rankMonthOffset = 0;
+  rankMonth = getMonthStr(rankMonthOffset);
+  renderRanking();
+}
+
+function setRankTab(tab, btn) {
+  rankTab = tab;
+  document.querySelectorAll('.rank-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRanking();
+}
+
+function setRankMetric(metric, btn) {
+  rankMetric = metric;
+  document.querySelectorAll('.rank-sub-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRanking();
+}
+
+async function renderRanking() {
+  document.getElementById('rank-month-label').textContent = formatMonth(rankMonth);
+  const wrap = document.getElementById('rank-list-wrap');
+
+  if (GAS_URL === 'YOUR_GAS_URL_HERE') {
+    renderDemoRanking();
+    return;
+  }
+
+  wrap.innerHTML = '<div class="loading">読み込み中...</div>';
+  const params = { action: 'getRanking', month: rankMonth, type: rankTab, metric: rankMetric };
+  if (rankTab === 'company') params.group = userData.group || '';
+  if (rankTab === 'pref') params.pref = userData.pref;
+  const res = await fetchFromGAS(params);
+  if (!res || !res.list) { wrap.innerHTML = '<div class="empty">データがありません</div>'; return; }
+  renderRankList(res.list);
+}
+
+function renderDemoRanking() {
+  const wrap = document.getElementById('rank-list-wrap');
+  if (rankTab === 'company' && !userData.group) {
+    wrap.innerHTML = '<div class="empty">会社コードが未設定です。<br>マイページ → プロフィール編集で設定してください。</div>';
+    return;
+  }
+  const myMonthEntries = entries.filter(e => e.date.startsWith(rankMonth));
+  const myWage = Math.round(myMonthEntries.reduce((s,e) => s+e.wage, 0) * 10) / 10;
+  const myCount = myMonthEntries.length;
+
+  const demo = [
+    { nick: 'タケシ', store: 'カーコン東京店', pref: '東京都', wage: 52, count: 18 },
+    { nick: 'ヒロ', store: 'カーコン大阪店', pref: '大阪府', wage: 48, count: 15 },
+    { nick: 'ケンタ', store: 'カーコン名古屋店', pref: '愛知県', wage: 38, count: 14 },
+    { nick: userData.nick, store: userData.store, pref: userData.pref, wage: myWage, count: myCount, isMe: true },
+    { nick: 'ユウ', store: 'カーコン福岡店', pref: '福岡県', wage: 28, count: 10 },
+  ];
+  const sorted = demo.sort((a, b) => rankMetric === 'count' ? b.count - a.count : b.wage - a.wage);
+  renderRankList(sorted);
+}
+
+function renderRankList(list) {
+  const wrap = document.getElementById('rank-list-wrap');
+  if (!list.length) { wrap.innerHTML = '<div class="empty">データがありません</div>'; return; }
+  wrap.innerHTML = list.map((item, i) => {
+    const rank = i + 1;
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank + '位';
+    const isMe = item.isMe || item.uuid === userData.uuid;
+    const mainVal = rankMetric === 'count' ? item.count + '台' : item.wage + '万円';
+    const subVal = rankMetric === 'count' ? item.wage + '万円' : item.count + '台';
+    return `<div class="rank-item ${isMe ? 'me' : ''}">
+      <div class="rank-num">${medal}</div>
+      <div class="rank-info">
+        <div class="rank-name">${item.nick}${isMe ? '<span class="me-badge">YOU</span>' : ''}</div>
+        <div class="rank-store">${item.store} · ${item.pref}</div>
+      </div>
+      <div class="rank-right">
+        <div class="rank-wage">${mainVal}</div>
+        <div class="rank-count">${subVal}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderMyPage() {
+  if (!userData) return;
+  document.getElementById('my-nick').textContent = userData.nick;
+  document.getElementById('my-store-label').textContent = userData.store + ' · ' + userData.pref;
+  const expLabels = {'0':'1年未満','1':'1〜3年','3':'3〜5年','5':'5〜10年','10':'10年以上'};
+  document.getElementById('prof-nick').textContent = userData.nick;
+  document.getElementById('prof-store').textContent = userData.store;
+  document.getElementById('prof-pref').textContent = userData.pref;
+  document.getElementById('prof-job').textContent = userData.job;
+  document.getElementById('prof-exp').textContent = expLabels[userData.exp] || '';
+  document.getElementById('prof-group').textContent = userData.group || '未設定';
+
+  const thisYear = new Date().getFullYear();
+  const yearEntries = entries.filter(e => e.date.startsWith(thisYear + '-'));
+  const yearWage = Math.round(yearEntries.reduce((s,e) => s+e.wage, 0) * 10) / 10;
+  const yearCount = yearEntries.length;
+
+  const thisMonth = getMonthStr(0);
+  const thisMonthWage = entries.filter(e => e.date.startsWith(thisMonth)).reduce((s,e) => s+e.wage, 0);
+  const t = getTitle(thisMonthWage);
+  document.getElementById('my-title').textContent = t.icon + ' ' + t.label;
+
+  document.getElementById('year-wage').textContent = yearWage;
+  document.getElementById('year-count').textContent = yearCount;
+
+  const months = [];
+  for (let i = 11; i >= 0; i--) months.push(getMonthStr(-i));
+  const totals = months.map(m => ({
+    month: m,
+    wage: Math.round(entries.filter(e => e.date.startsWith(m)).reduce((s,e) => s+e.wage, 0) * 10) / 10,
+    count: entries.filter(e => e.date.startsWith(m)).length
+  }));
+
+  const active = totals.filter(m => m.wage > 0);
+  const avgWage = active.length ? Math.round(active.reduce((s,m) => s+m.wage, 0) / active.length * 10) / 10 : 0;
+  const avgCount = active.length ? Math.round(active.reduce((s,m) => s+m.count, 0) / active.length) : 0;
+  document.getElementById('avg-wage').textContent = avgWage;
+  document.getElementById('avg-count').textContent = avgCount;
+
+  renderTrend(months, totals);
+}
+
+function renderTrend(months, totals) {
+  const maxWage = Math.max(...totals.map(m => m.wage), 1);
+  const cls = userData.job === '整備' ? 'seibi' : userData.job === '両方' ? 'both' : 'bankin';
+  document.getElementById('trend-bars').innerHTML = totals.map((m, i) => {
+    const h = Math.round((m.wage / maxWage) * 90);
+    const lbl = months[i].slice(5).replace(/^0/, '') + '月';
+    return `<div class="trend-col">
+      ${m.wage ? `<div style="font-size:8px;color:var(--text2)">${m.wage}</div>` : ''}
+      <div class="trend-bar ${cls}" style="height:${h}%"></div>
+      <div class="trend-lbl">${lbl}</div>
+    </div>`;
+  }).join('');
+}
+
 async function fetchFromGAS(params) {
   try {
     const url = GAS_URL + '?' + Object.entries(params).map(([k,v]) => k+'='+encodeURIComponent(v)).join('&');
@@ -523,212 +663,17 @@ async function fetchFromGAS(params) {
 
 function postToGAS(data) {
   if (GAS_URL === 'YOUR_GAS_URL_HERE') return;
-  fetch(GAS_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-    mode: 'no-cors'
-  }).catch(() => {});
+  fetch(GAS_URL, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data), mode: 'no-cors' }).catch(()=>{});
 }
 
-// ホーム統計
-async function loadHomeStats() {
-  const entry = wageHistory.find(w => w.month === currentMonth);
-  const myWage = entry ? entry.amount : null;
-
-  document.getElementById('my-wage-display').textContent = myWage !== null ? myWage + '万円' : '—';
-
-  if (GAS_URL === 'YOUR_GAS_URL_HERE') {
-    // デモ表示
-    showDemoStats(myWage);
-    return;
-  }
-
-  const res = await fetchFromGAS({ action: 'getStats', month: currentMonth, uuid: userData.uuid, pref: userData.pref, job: userData.job });
-  if (!res) return;
-
-  updateHeroRank(res.nationalRank, res.totalCount, myWage);
-  document.getElementById('pref-rank').textContent = res.prefRank ? res.prefRank + '位' : '—';
-  document.getElementById('job-rank').textContent = res.jobRank ? res.jobRank + '位' : '—';
-  document.getElementById('national-avg').textContent = res.avg ? res.avg + '万円' : '—';
-}
-
-function showDemoStats(myWage) {
-  if (myWage !== null) {
-    updateHeroRank(3, 127, myWage);
-    document.getElementById('pref-rank').textContent = '2位';
-    document.getElementById('job-rank').textContent = '4位';
-    document.getElementById('national-avg').textContent = '28万円';
-  } else {
-    document.getElementById('hero-rank').innerHTML = '—<span>位</span>';
-    document.getElementById('hero-total').textContent = '工賃を入力するとランキングが表示されます';
-    document.getElementById('hero-pct').textContent = '入力してランキングを見る';
-    document.getElementById('pref-rank').textContent = '—';
-    document.getElementById('job-rank').textContent = '—';
-    document.getElementById('national-avg').textContent = '—';
-    document.getElementById('title-bar').style.display = 'none';
-  }
-}
-
-function updateHeroRank(rank, total, wage) {
-  if (!rank || !wage) return;
-  document.getElementById('hero-rank').innerHTML = rank + '<span>位</span>';
-  document.getElementById('hero-total').textContent = '全国' + total + '人中';
-  const pct = Math.round((1 - rank / total) * 100);
-  document.getElementById('hero-pct').textContent = '上位 ' + pct + '%';
-
-  const t = getTitle(wage);
-  document.getElementById('title-bar').style.display = 'flex';
-  document.getElementById('title-badge').textContent = t.icon;
-  document.getElementById('title-text').textContent = t.label;
-}
-
-// ランキング
-function switchPage(page, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('page-' + page).classList.add('active');
-  btn.classList.add('active');
-  if (page === 'rank') loadRanking();
-}
-
-function setRankTab(tab, btn) {
-  rankTab = tab;
-  document.querySelectorAll('.rank-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('job-filter').style.display = tab === 'job' ? 'flex' : 'none';
-  loadRanking();
-}
-
-function setJobFilter(filter, btn) {
-  jobFilter = filter;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  loadRanking();
-}
-
-async function loadRanking() {
-  const wrap = document.getElementById('rank-list-wrap');
-  wrap.innerHTML = '<div class="loading">読み込み中...</div>';
-
-  if (GAS_URL === 'YOUR_GAS_URL_HERE') {
-    renderDemoRanking();
-    return;
-  }
-
-  const params = { action: 'getRanking', month: currentMonth, type: rankTab };
-  if (rankTab === 'company') params.group = userData.group || '';
-  if (rankTab === 'pref') params.pref = userData.pref;
-  if (rankTab === 'job') params.job = jobFilter !== 'all' ? jobFilter : '';
-
-  const res = await fetchFromGAS(params);
-  if (!res || !res.list) { wrap.innerHTML = '<div class="empty">データがありません</div>'; return; }
-  renderRankList(res.list);
-}
-
-function renderDemoRanking() {
-  if (rankTab === 'company' && !userData.group) {
-    document.getElementById('rank-list-wrap').innerHTML = '<div class="empty">会社コードが未設定です。<br>マイページ → プロフィール編集で設定してください。</div>';
-    return;
-  }
-  const demo = [
-    { nick: 'タケシ', store: 'カーコン東京店', pref: '東京都', job: '鈑金塗装', amount: 58 },
-    { nick: 'ヒロ', store: 'カーコン大阪店', pref: '大阪府', job: '整備', amount: 52 },
-    { nick: userData.nick, store: userData.store, pref: userData.pref, job: userData.job, amount: wageHistory.find(w=>w.month===currentMonth)?.amount || 35, isMe: true },
-    { nick: 'ケンタ', store: 'カーコン名古屋店', pref: '愛知県', job: '両方', amount: 33 },
-    { nick: 'ユウ', store: 'カーコン福岡店', pref: '福岡県', job: '鈑金塗装', amount: 28 },
-  ].sort((a,b) => b.amount - a.amount);
-  renderRankList(demo);
-}
-
-function renderRankList(list) {
-  const wrap = document.getElementById('rank-list-wrap');
-  if (!list.length) { wrap.innerHTML = '<div class="empty">データがありません</div>'; return; }
-
-  wrap.innerHTML = list.map((item, i) => {
-    const rank = i + 1;
-    const numClass = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : 'normal';
-    const numDisplay = rank <= 3 ? ['🥇','🥈','🥉'][rank-1] : rank;
-    const isMe = item.isMe || item.uuid === userData.uuid;
-    return `<div class="rank-item ${isMe ? 'me' : ''}">
-      <div class="rank-num ${numClass}">${numDisplay}</div>
-      <div class="rank-info">
-        <div class="rank-name">${item.nick}${isMe ? '<span class="me-badge">YOU</span>' : ''}</div>
-        <div class="rank-store">${item.store} · ${item.pref}</div>
-      </div>
-      <div class="rank-wage">${item.amount}<span>万円</span></div>
-    </div>`;
-  }).join('');
-}
-
-// マイページ
-function renderMyPage() {
-  document.getElementById('my-nick').textContent = userData.nick;
-  document.getElementById('my-store').textContent = userData.store + ' · ' + userData.pref;
-  document.getElementById('prof-nick').textContent = userData.nick;
-  document.getElementById('prof-store').textContent = userData.store;
-  document.getElementById('prof-pref').textContent = userData.pref;
-  document.getElementById('prof-job').textContent = userData.job;
-  const expLabels = {'0':'1年未満','1':'1〜3年','3':'3〜5年','5':'5〜10年','10':'10年以上'};
-  document.getElementById('prof-exp').textContent = expLabels[userData.exp] || '';
-  document.getElementById('prof-group').textContent = userData.group || '未設定';
-
-  const thisMonth = getMonthStr(0);
-  const entry = wageHistory.find(w => w.month === thisMonth);
-  const myWage = entry ? entry.amount : 0;
-  const t = getTitle(myWage);
-  document.getElementById('my-badge').textContent = t.icon + ' ' + t.label;
-
-  document.getElementById('my-this-month').textContent = myWage ? myWage + '万円' : '—';
-
-  const thisYear = new Date().getFullYear();
-  const yearData = wageHistory.filter(w => w.month.startsWith(thisYear + '-'));
-  const yearTotal = yearData.reduce((s, w) => s + w.amount, 0);
-  const avg = yearData.length ? Math.round(yearTotal / yearData.length) : 0;
-  const best = yearData.length ? Math.max(...yearData.map(w => w.amount)) : 0;
-  document.getElementById('my-year-total').textContent = yearTotal ? yearTotal + '万円' : '—';
-  document.getElementById('my-avg').textContent = avg ? avg + '万円' : '—';
-  document.getElementById('my-best').textContent = best ? best + '万円' : '—';
-
-  renderTrend();
-}
-
-function renderTrend() {
-  const months = [];
-  for (let i = 11; i >= 0; i--) months.push(getMonthStr(-i));
-
-  const maxVal = Math.max(...months.map(m => {
-    const e = wageHistory.find(w => w.month === m);
-    return e ? e.amount : 0;
-  }), 1);
-
-  const wrap = document.getElementById('trend-bars');
-  wrap.innerHTML = months.map(m => {
-    const e = wageHistory.find(w => w.month === m);
-    const val = e ? e.amount : 0;
-    const h = Math.round((val / maxVal) * 100);
-    const isBankin = !e || e.job === '鈑金塗装' || e.job === '両方';
-    const cls = isBankin ? 'bankin' : 'seibi';
-    const label = m.split('-')[1] + '月';
-    return `<div class="trend-bar-wrap">
-      ${val ? `<div class="trend-val">${val}</div>` : ''}
-      <div class="trend-bar ${cls}" style="height:${h}%"></div>
-      <div class="trend-month">${label}</div>
-    </div>`;
-  }).join('');
-}
-
-// プロフィール編集
-function showEditProfile() {
+function openEditModal() {
   document.getElementById('edit-nick').value = userData.nick;
   document.getElementById('edit-store').value = userData.store;
   document.getElementById('edit-pref').value = userData.pref;
   document.getElementById('edit-group').value = userData.group || '';
   document.getElementById('edit-modal').classList.add('open');
 }
-function closeEditModal() {
-  document.getElementById('edit-modal').classList.remove('open');
-}
+function closeEditModal() { document.getElementById('edit-modal').classList.remove('open'); }
 function saveProfile() {
   userData.nick = document.getElementById('edit-nick').value.trim() || userData.nick;
   userData.store = document.getElementById('edit-store').value.trim() || userData.store;
@@ -736,7 +681,8 @@ function saveProfile() {
   userData.group = document.getElementById('edit-group').value.trim().toUpperCase();
   saveLocal();
   closeEditModal();
-  showApp();
+  document.getElementById('header-user').textContent = userData.nick;
+  renderMyPage();
 }
 </script>
 </body>
